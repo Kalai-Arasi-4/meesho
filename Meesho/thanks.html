@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Meesho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        .bill-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .bill-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .bill-header img {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+        .order-details {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .success-icon {
+            font-size: 50px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .action-buttons a {
+            margin: 0 10px;
+        }
+        @media print {
+            .action-buttons {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .bill-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bill-container">
+            <div class="bill-header">
+                <img src="https://www.meesho.com/assets/svgicons/meeshoLogo.svg" alt="Meesho Logo">
+                <div class="success-icon">✓</div>
+                <h2>Order Confirmed!</h2>
+                <p class="text-muted">Thank you for shopping with Meesho</p>
+            </div>
+
+            <div id="bill-content">
+                <!-- Bill content will be inserted here by JavaScript -->
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="window.print()" class="btn btn-outline-secondary">Print Bill</button>
+                <a href="myorders.html" class="btn btn-outline-primary">View Orders</a>
+                <a href="Women.html" class="btn btn-primary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get current order details from localStorage
+        const orderDetails = JSON.parse(localStorage.getItem("currentOrder"));
+        
+        if (orderDetails) {
+            const billContent = document.getElementById("bill-content");
+            
+            // Create bill HTML
+            const billHTML = `
+                <div class="order-details">
+                    <h5>Order Details</h5>
+                    <p><strong>Order ID:</strong> ${orderDetails.orderId}</p>
+                    <p><strong>Date:</strong> ${orderDetails.date}</p>
+                    <p><strong>Payment Method:</strong> ${orderDetails.paymentMethod}</p>
+                </div>
+
+                <div class="shipping-details">
+                    <h5>Shipping Address</h5>
+                    <p>${orderDetails.address.name}<br>
+                    ${orderDetails.address.house}, ${orderDetails.address.colony}<br>
+                    ${orderDetails.address.city} - ${orderDetails.address.pincode}<br>
+                    ${orderDetails.address.state}</p>
+                </div>
+
+                <div class="items-details">
+                    <h5>Items</h5>
+                    ${orderDetails.items.map(item => `
+                        <div class="item-row">
+                            <div>
+                                <p><strong>${item.name}</strong></p>
+                                <small>Qty: ${item.qty || 1}</small>
+                            </div>
+                            <div>₹${item.price * (item.qty || 1)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="price-details mt-4">
+                    <div class="item-row">
+                        <div>Subtotal:</div>
+                        <div>${orderDetails.totalAmount}</div>
+                    </div>
+                    <div class="item-row">
+                        <div>Discount:</div>
+                        <div>${orderDetails.discount}</div>
+                    </div>
+                    <div class="item-row">
+                        <div><strong>Total Amount:</strong></div>
+                        <div><strong>${orderDetails.finalAmount}</strong></div>
+                    </div>
+                </div>
+            `;
+            
+            billContent.innerHTML = billHTML;
+            
+            // Clear current order from localStorage
+            localStorage.removeItem("currentOrder");
+        }
+    </script>
+</body>
+</html>

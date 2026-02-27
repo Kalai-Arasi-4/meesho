@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Meesho</title>
+<style>
+body {
+    background-color: lavenderblush;
+    font-family: Arial, sans-serif;
+    padding-top: 30px;
+}
+#container {
+    width: 27%;
+    margin: auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: rgb(38,57,77) 0px 20px 30px -10px;
+    padding-bottom: 20px;
+}
+#div1 img {
+    width: 100%;
+    height: 250px;
+    border-radius: 5px;
+}
+#div2 {
+    padding-left: 30px;
+}
+#div4, #div7 {
+    width: 100%;
+    padding-left: 30px;
+    margin-bottom: 15px;
+}
+#div4 input, #div7 input {
+    width: 80%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+#div5 {
+    padding-left: 30px;
+    padding-top: 20px;
+}
+#div5 input[type="submit"] {
+    width: 80%;
+    height: 40px;
+    background-color: #f43397;
+    border: none;
+    color: aliceblue;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+#div5 input[type="submit"]:hover {
+    background-color: #d0127f;
+}
+#div6 {
+    padding-top: 20px;
+    text-align: center;
+    padding-bottom: 10px;
+    font-size: 12px;
+    color: gray;
+}
+#div6 p:last-child {
+    color: rgb(206, 98, 116);
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+
+    <div id="div1">
+        <img src="adv.jpg" alt="image">
+    </div>
+
+    <div id="div2">
+        <h2>Login to your account</h2>
+    </div>
+
+    <form id="form">
+
+        <div id="div4">
+            <input id="email" type="email" placeholder="Enter email" required>
+        </div>
+
+        <div id="div7">
+            <input id="pass" type="password" placeholder="Enter password" required>
+        </div>
+
+        <div id="div5">
+            <input type="submit" value="Login">
+        </div>
+
+    </form>
+
+    <div id="div6">
+        <p>By continuing, you agree to Meesho’s </p>
+        <p>Terms & Conditions and Privacy Policy</p>
+    </div>
+
+</div>
+
+<script src="./components/login1.js"></script>
+</body>
+</html>

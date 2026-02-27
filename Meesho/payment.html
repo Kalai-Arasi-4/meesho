@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;1,200;1,300&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/9a9d05d2af.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    /* Payment Method Styling */
+    #paymentMethod {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .paymentOption {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+    .paymentOption:hover {
+      background-color: #f9f9f9;
+    }
+    .paymentOption input {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div id="navBar">
+      <div id="imgNavBar1">
+        <img id="meeshoLogo" src="https://www.meesho.com/assets/svgicons/meeshoLogo.svg" alt="Meesho Logo" />
+      </div>
+      <div class="oneBig">
+        <div class="one1"><i class="fa-regular fa-circle-check"></i><h5 class="h50">Cart</h5></div>
+        <hr class="hr0"/>
+        <div class="one1"><i class="fa-regular fa-circle-check"></i><h5 class="h51">Address</h5></div>
+        <hr class="hr0"/>
+        <div class="one1"><i class="fa-regular fa-circle-check"></i><h5 class="h51">Payment</h5></div>
+        <hr class="hr0"/>
+        <div class="one"><h5 class="h51">Confirmation</h5></div>
+      </div>
+    </div>
+    <hr class="hr" />
+  </nav>
+
+  <div class="container">
+    <div class="bigBox">
+      <div class="box1">
+        <div class="boxText">
+          <div><h3 style="cursor: pointer">Cart</h3></div>
+          <div class="varticalLine"></div>
+          <div class="itemtext1"><h3 id="itemCount">0 Item</h3></div>
+        </div>
+
+        <div id="cartbox">
+          <div class="deliveryStatus">
+            <h4 class="deliverytruck">⛟ Estimated Delivery by Thursday, 07th Apr</h4>
+          </div>
+          <div id="cartBoxBig"></div>
+
+          <div>
+            <h4>Delivery Address</h4>
+            <div id="AddressDeatil"></div>
+          </div>
+
+          <div>
+            <h4>Payment Method</h4>
+            <div id="paymentMethod">
+              <label class="paymentOption"><input type="radio" name="payment" value="Cash On Delivery" checked /> 💵 Cash On Delivery</label>
+              <label class="paymentOption"><input type="radio" name="payment" value="UPI" /> 📲 UPI</label>
+              <label class="paymentOption"><input type="radio" name="payment" value="Debit/Credit Card" /> 💳 Debit/Credit Card</label>
+              <label class="paymentOption"><input type="radio" name="payment" value="Wallet" /> 👛 Wallet</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="varticalLine2"></div>
+
+      <div class="box2">
+        <div class="price">
+          <h3>Price Details</h3>
+          <div class="priceDetail"><div class="one2"><p>Product Charge</p></div><div><p id="totalPrice">₹0</p></div></div>
+          <div class="priceDetail"><div class="one2"><p>Delivery Charges ⓘ</p></div><div><p>+ ₹0</p></div></div>
+          <div class="priceDetail"><div class="one2"><p>COD Charge</p></div><div><p>+ ₹0</p></div></div>
+          <div class="priceDetail"><div class="one2"><p>1st Order Discount ⓘ</p></div><div><p id="discount">-₹0</p></div></div>
+        </div>
+        <div class="horizontal"></div>
+        <div id="orderToatl">
+          <div class="priceDetail"><div class="one2"><h3>Order Total</h3></div><div><h3 id="orderPrice">₹0</h3></div></div>
+        </div>
+        <div class="one3"><h6 class="one4">Clicking on ‘Place Order’ will not deduct any money</h6></div>
+        <div class="btn1"><button onclick="placeOrder()" id="btn"><h3 class="placeorder">Place Order</h3></button></div>
+        <div><img class="precautionimg" src="https://images.meesho.com/images/marketing/1588578650850.png" alt="" /></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fetch cart data
+    let data = JSON.parse(localStorage.getItem("cartItems")) || [];
+    document.getElementById("itemCount").textContent = data.length + " Item" + (data.length !== 1 ? "s" : "");
+
+    // Render cart items
+    const cartBoxBig = document.getElementById("cartBoxBig");
+    data.forEach(elem => {
+      let div = document.createElement("div");
+      div.setAttribute("id", "box");
+
+      let divImg = document.createElement("div");
+      divImg.setAttribute("id", "imgDiv");
+      let img = document.createElement("img");
+      img.setAttribute("src", elem.image_url);
+      img.setAttribute("id", "img");
+      divImg.append(img);
+
+      let divDetail = document.createElement("div");
+      divDetail.setAttribute("id", "divDetail");
+
+      let name = document.createElement("h5");
+      name.textContent = elem.name;
+
+      let size = document.createElement("h6");
+      size.textContent = `Size: ${elem.size}`;
+
+      let qty = document.createElement("h6");
+      qty.textContent = `Qty: ${elem.qty}`;
+
+      let divPriceQty = document.createElement("div");
+      divPriceQty.setAttribute("id", "divpriceandqty");
+      divPriceQty.append(size, qty);
+
+      let price = document.createElement("h6");
+      price.textContent = `₹ ${elem.originalPrice ? elem.originalPrice * elem.qty : elem.price}`;
+
+      divDetail.append(name, divPriceQty, price);
+      div.append(divImg, divDetail);
+      cartBoxBig.append(div);
+    });
+
+    // Calculate total, discount, and final
+    let total = data.reduce((acc, cv) => acc + (cv.originalPrice ? cv.originalPrice * cv.qty : Number(cv.price)), 0);
+    let discount = total > 0 ? 100 : 0;
+    let finalAmount = total - discount;
+
+    document.querySelector("#totalPrice").textContent = `₹ ${total}`;
+    document.querySelector("#discount").textContent = `-₹ ${discount}`;
+    document.querySelector("#orderPrice").textContent = `₹ ${finalAmount}`;
+
+    // Display latest address
+    let addresses = JSON.parse(localStorage.getItem("address")) || [];
+    if (addresses.length > 0) {
+      let latest = addresses[addresses.length - 1];
+      let addressDiv = document.createElement("div");
+      let nameEl = document.createElement("h3");
+      nameEl.textContent = latest.name;
+      let addressEl = document.createElement("h5");
+      addressEl.textContent = `${latest.house}, ${latest.colony}, ${latest.city} - ${latest.pincode}, ${latest.state}`;
+      addressDiv.append(nameEl, addressEl);
+      document.getElementById("AddressDeatil").append(addressDiv);
+    }
+
+    // ✅ Place Order Function
+    async function placeOrder() {
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Please login to place an order');
+        window.location.href = 'login1.html';
+        return;
+      }
+
+      const API_URL = 'http://localhost:5000';
+      const payment = document.querySelector('input[name="payment"]:checked')?.value;
+      const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+      const address = JSON.parse(localStorage.getItem("address")) || [];
+      const latestAddress = address[address.length - 1] || {};
+
+      if (!payment) {
+        alert('Please select a payment method');
+        return;
+      }
+
+      if (cartItems.length === 0) {
+        alert('Your cart is empty');
+        window.location.href = 'index.html';
+        return;
+      }
+
+      if (!latestAddress.name || !latestAddress.house || !latestAddress.city) {
+        alert('Please add a complete delivery address');
+        window.location.href = 'address.html';
+        return;
+      }
+
+      const total = cartItems.reduce((acc, item) => {
+        const price = Number(item.originalPrice || item.price);
+        const qty = Number(item.qty || 1);
+        return acc + (price * qty);
+      }, 0);
+
+      const discount = total > 0 ? 100 : 0;
+      const finalAmount = total - discount;
+
+      const payload = {
+        items: cartItems.map(item => ({
+          productId: item._id || item.id || null,
+          name: String(item.name).trim(),
+          price: Number(item.originalPrice || item.price),
+          qty: Number(item.qty || 1),
+          size: item.size || 'Standard',
+          img: item.image_url || item.img || ''
+        })),
+        paymentMethod: payment,
+        address: {
+          name: String(latestAddress.name).trim(),
+          house: String(latestAddress.house).trim(),
+          colony: String(latestAddress.colony || '').trim(),
+          city: String(latestAddress.city).trim(),
+          state: String(latestAddress.state || '').trim(),
+          pincode: String(latestAddress.pincode || '').trim()
+        },
+        totalAmount: total,
+        discount: discount,
+        finalAmount: finalAmount
+      };
+
+      console.log('📦 Sending order:', payload);
+
+      try {
+        const btn = document.getElementById('btn');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<h3>Processing...</h3>';
+        btn.disabled = true;
+
+        const response = await fetch(`${API_URL}/api/orders`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+
+        if (!response.ok) {
+          if (response.status === 401) {
+            alert('Your session expired. Please login again.');
+            localStorage.removeItem('token');
+            window.location.href = 'login1.html';
+            return;
+          }
+          alert(data.message || 'Failed to place order.');
+          return;
+        }
+
+        // ✅ Order success
+        console.log('✅ Order placed successfully:', data.order);
+        const orderForBill = {
+          ...data.order,
+          date: new Date().toLocaleString(),
+          paymentMethod: payment,
+          address: latestAddress
+        };
+
+        localStorage.setItem('currentOrder', JSON.stringify(orderForBill));
+        localStorage.removeItem('cartItems');
+        window.location.href = 'thanks.html';
+
+      } catch (err) {
+        console.error('❌ Network error:', err);
+        const btn = document.getElementById('btn');
+        btn.innerHTML = '<h3 class="placeorder">Place Order</h3>';
+        btn.disabled = false;
+        alert('Network error. Please try again.');
+      }
+    }
+  </script>
+</body>
+</html>

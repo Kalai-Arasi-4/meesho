@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Become a Seller | Meesho</title>
+  <link rel="stylesheet" href="css/become_seller.css" />
+  <script defer src="components/seller.js"></script>
+</head>
+<body>
+  <div id="seller-container">
+    <h1>Become a Seller on Meesho</h1>
+    <p class="subtitle">Start your online business and reach millions of customers!</p>
+
+    <form id="sellerForm">
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required />
+      </div>
+
+      <div class="form-group">
+        <label for="shopName">Shop Name:</label>
+        <input type="text" id="shopName" placeholder="Enter your shop name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category:</label>
+        <select id="category" required>
+          <option value="">Select a category</option>
+          <option value="fashion">Fashion</option>
+          <option value="electronics">Electronics</option>
+          <option value="home">Home & Living</option>
+          <option value="beauty">Beauty & Health</option>
+          <option value="others">Others</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="image">Upload Product Image:</label>
+        <input type="file" id="image" accept="image/*" />
+        <img id="preview" src="" alt="Image Preview" />
+      </div>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <div id="message"></div>
+  </div>
+</body>
+</html>

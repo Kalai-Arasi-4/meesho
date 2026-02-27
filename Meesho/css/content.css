@@ -1,0 +1,212 @@
+#div1{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    justify-items: center;
+    gap: 5rem;
+    width: 90vw;
+    height: 55vh;
+    /* border: 1px solid red; */
+    margin: auto;
+    margin-bottom: 2rem;
+}
+
+#playStoreButton>a{
+    /* border: 1px solid red; */
+    margin-top: 1rem;
+    display: flex;
+    width: 30vw;
+    background-color:palevioletred;
+}
+#a>div>p{
+    font-size: 4.2rem;
+    font-weight: bolder;
+    color: rgb(78, 61, 61);
+}
+#a>span{
+    font-size: x-large;
+}
+#playStoreButton>a>div>img{
+    /* border: 1px solid green; */
+    width: 300px;
+    height: 100px;
+}
+#playStoreButton>a>div:last-child {
+    text-align: center;
+    padding: 1rem ;
+    font-size: 22px;
+    color: white;
+    font-weight: bold;
+}
+
+#text{
+    display: inline-block;
+    text-align: center;
+    width: 60vw;
+    /* bord */
+    border-top:2px solid grey ;
+    border-bottom:2px solid grey ;
+    font-size: 2rem;
+    font-weight: bolder;
+    color: rgb(56, 44, 44);
+    
+    margin-bottom: 2rem;
+}   
+#div2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90vw;
+    height: 69vh;
+    margin: 2rem auto;
+
+    /* Background image */
+    background-image: url("https://images.meesho.com/images/marketing/1744698265981.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+/* Left column text */
+.left-content {
+    flex: 0 0 40%; /* left column 40% width */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 1rem;
+}
+/* Right side 2x2 grid with proper sizing */
+.gold-grid-section {
+    flex: 0 0 55%; /* right column 55% width */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0.8rem; /* adjust gap for proper fit */
+    justify-items: center;
+    align-items: center;
+}
+
+.gold-card-wrapper {
+    width: 100%;     /* full width of grid cell */
+    max-width: 250px; /* limit max size */
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gold-card-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.gold-card-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* homecare */
+
+.features-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    width: 90vw;
+    margin: 3rem auto;
+    padding: 1rem;
+    background: #fff;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: "Mier Book", sans-serif;
+    font-size: 1.2rem;
+    color: #444;
+    font-weight: 600;
+}
+
+.feature-icon {
+    width: 50px;   /* larger for visibility */
+    height: 50px;
+}
+.category-section {
+    width: 100%;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    font-family: "Mier Book", sans-serif;
+    display: flex;
+    justify-content: center;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 per row */
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.category-card img {
+    width: 100%;        /* fit the grid column */
+    height: auto;       /* maintain aspect ratio */
+    object-fit: cover;  /* fill space nicely */
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.05);
+}
+
+.category-title {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Responsive: mobile 2 per row */
+@media (max-width: 768px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Small screens: 1 per row */
+@media (max-width: 480px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+        /* .reseller */
+        .reseller {
+    background-image: url('header4.png');
+    width: 90vw;
+    background-color: rgb(252, 222, 236);
+    height: 90vh;
+    margin: auto;
+    margin-top: 3rem;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+}
+
+
+       

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation - Meesho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+        .bill-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        .bill-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f43397;
+            padding-bottom: 20px;
+        }
+        .bill-header img {
+            max-width: 200px;
+            margin-bottom: 20px;
+        }
+        .order-details {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .success-icon {
+            font-size: 50px;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .action-buttons a, .action-buttons button {
+            margin: 0 10px;
+            min-width: 150px;
+        }
+        .price-badge {
+            background: #f43397;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .status-badge {
+            background: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            display: inline-block;
+        }
+        .product-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        @media print {
+            .action-buttons {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .bill-container {
+                box-shadow: none;
+                margin: 0;
+                padding: 20px;
+            }
+            .status-badge {
+                border: 1px solid #28a745;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="bill-container">
+            <div class="bill-header">
+                <img src="https://www.meesho.com/assets/svgicons/meeshoLogo.svg" alt="Meesho Logo">
+                <div class="success-icon">✓</div>
+                <h2>Order Confirmed!</h2>
+                <p class="text-muted mb-0">Thank you for shopping with Meesho</p>
+            </div>
+
+            <div id="bill-content">
+                <!-- Bill content will be inserted here by JavaScript -->
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="window.print()" class="btn btn-outline-secondary">
+                    <i class="fas fa-print"></i> Print Bill
+                </button>
+                <a href="myorders.html" class="btn btn-outline-primary">
+                    <i class="fas fa-list"></i> View Orders
+                </a>
+                <a href="Women.html" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/9a9d05d2af.js" crossorigin="anonymous"></script>
+    <script>
+        // Get current order details from localStorage
+        const orderDetails = JSON.parse(localStorage.getItem("currentOrder"));
+        
+        if (orderDetails) {
+            const billContent = document.getElementById("bill-content");
+            
+            // Format date
+            const orderDate = orderDetails.date || new Date().toLocaleString('en-IN', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // Expected delivery date (7 days from order)
+            const deliveryDate = new Date(new Date().getTime() + (7 * 24 * 60 * 60 * 1000))
+                .toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            // Create bill HTML
+            const billHTML = `
+                <div class="order-details">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Order Details</h5>
+                            <p><strong>Order Number:</strong> ${orderDetails.orderNumber || orderDetails.orderId}</p>
+                            <p><strong>Order Date:</strong> ${orderDate}</p>
+                            <p><strong>Payment Method:</strong> ${orderDetails.paymentMethod}</p>
+                            <p><strong>Status:</strong> <span class="status-badge">Order Confirmed</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="mb-3">Delivery Details</h5>
+                            <p><strong>Expected Delivery:</strong> ${deliveryDate}</p>
+                            <p class="text-muted small">* Actual delivery time may vary</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="shipping-details mt-4">
+                    <h5>Shipping Address</h5>
+                    <div class="card p-3">
+                        <strong>${orderDetails.address.name}</strong>
+                        <p class="mb-0">
+                            ${orderDetails.address.house}, ${orderDetails.address.colony}<br>
+                            ${orderDetails.address.city} - ${orderDetails.address.pincode}<br>
+                            ${orderDetails.address.state}
+                            ${orderDetails.address.phone ? `<br>Phone: ${orderDetails.address.phone}` : ''}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="items-details mt-4">
+                    <h5>Order Items</h5>
+                    <div class="card">
+                        ${orderDetails.items.map(item => `
+                            <div class="item-row p-3">
+                                <div class="d-flex align-items-center">
+                                    ${item.img ? `<img src="${item.img}" alt="${item.name}" class="product-image">` : ''}
+                                    <div>
+                                        <p class="mb-1"><strong>${item.name}</strong></p>
+                                        <p class="mb-0 text-muted">
+                                            <small>Size: ${item.size || 'Standard'}</small><br>
+                                            <small>Qty: ${item.qty || 1} × ₹${item.price}</small>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="price-badge">₹${item.price * (item.qty || 1)}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="price-details mt-4">
+                    <div class="card p-3">
+                        <div class="item-row">
+                            <div>Product Total:</div>
+                            <div>₹${orderDetails.totalAmount}</div>
+                        </div>
+                        <div class="item-row">
+                            <div>Delivery Charges:</div>
+                            <div>₹0</div>
+                        </div>
+                        ${orderDetails.discount > 0 ? `
+                        <div class="item-row text-success">
+                            <div>First Order Discount:</div>
+                            <div>- ₹${orderDetails.discount}</div>
+                        </div>
+                        ` : ''}
+                        <div class="item-row" style="border-top: 2px solid #dee2e6; margin-top: 10px; padding-top: 10px;">
+                            <div><strong>Total Amount</strong></div>
+                            <div><strong>₹${orderDetails.finalAmount}</strong></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 p-3 bg-light rounded text-center">
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-info-circle"></i>
+                        This is a computer generated bill. No signature required.
+                    </p>
+                </div>`;
+            
+            billContent.innerHTML = billHTML;
+            
+            // Clear current order from localStorage after 5 seconds
+            // This gives time for the page to render and print if needed
+            setTimeout(() => {
+                localStorage.removeItem("currentOrder");
+            }, 5000);
+        } else {
+            // If no order details found
+            document.querySelector('.bill-container').innerHTML = `
+                <div class="text-center">
+                    <h3 class="text-danger mb-4">No Order Details Found</h3>
+                    <p>Please check your order history or continue shopping.</p>
+                    <div class="action-buttons">
+                        <a href="myorders.html" class="btn btn-outline-primary">View Orders</a>
+                        <a href="Women.html" class="btn btn-primary">Continue Shopping</a>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
